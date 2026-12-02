@@ -1,0 +1,193 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_flags_nss"
+release = "DR4_RC3"
+generated_from_sources = 3
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id_secondary"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "solution_type"
+position = 4
+unit_in_file = ""
+element_type = "str"
+cell = "text"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 5
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, pp. 742-743"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "al_ccd_used"
+position = 6
+unit_in_file = ""
+element_type = "bool"
+cell = "array"
+length_min = 0
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "al_used"
+position = 7
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_used"
+position = 8
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_used"
+position = 9
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_used"
+position = 10
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_used"
+position = 11
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

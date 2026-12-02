@@ -1,0 +1,465 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "mean_spectrum_xp"
+release = "DR4_RC3"
+generated_from_sources = 12
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "source_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "solution_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_basis_function_id"
+position = 3
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_degrees_of_freedom"
+position = 4
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_n_parameters"
+position = 5
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_n_measurements"
+position = 6
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_n_rejected_measurements"
+position = 7
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_standard_deviation"
+position = 8
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_chi_squared"
+position = 9
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_coefficients"
+position = 10
+unit_in_file = ""
+element_type = "float64"
+cell = "array"
+length_min = 51
+length_max = 51
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_coefficient_errors"
+position = 11
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 51
+length_max = 51
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_coefficient_correlations"
+position = 12
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 1275
+length_max = 1275
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_n_relevant_bases"
+position = 13
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_relative_shrinking"
+position = 14
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_basis_function_id"
+position = 15
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_degrees_of_freedom"
+position = 16
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_n_parameters"
+position = 17
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_n_measurements"
+position = 18
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_n_rejected_measurements"
+position = 19
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_standard_deviation"
+position = 20
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_chi_squared"
+position = 21
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_coefficients"
+position = 22
+unit_in_file = ""
+element_type = "float64"
+cell = "array"
+length_min = 55
+length_max = 55
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_coefficient_errors"
+position = 23
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 55
+length_max = 55
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_coefficient_correlations"
+position = 24
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 1485
+length_max = 1485
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_n_relevant_bases"
+position = 25
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_relative_shrinking"
+position = 26
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "spec_proc_flag"
+position = 27
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

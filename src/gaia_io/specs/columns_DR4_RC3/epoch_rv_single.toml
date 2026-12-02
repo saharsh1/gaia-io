@@ -1,0 +1,550 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_rv_single"
+release = "DR4_RC3"
+generated_from_sources = 8
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, pp. 974-975"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_validity_flag"
+position = 4
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_invalid_reason"
+position = 5
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "vbroad_validity_flag"
+position = 6
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "vbroad_invalid_reason"
+position = 7
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_validity_flag"
+position = 8
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_invalid_reason"
+position = 9
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "emission_lines"
+position = 10
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_assumed_sb2"
+position = 11
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "radial_velocity"
+position = 12
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = "km s-1"
+meaning = "Radial velocity of the transit."
+page = "DR4-draft data model, pp. 973-991"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "radial_velocity_error"
+position = 13
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = "km s-1"
+meaning = "Uncertainty of the radial velocity of the transit."
+page = "DR4-draft data model, pp. 973-991"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "radial_velocity_status"
+position = 14
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rad_vel_bary_corr"
+position = 15
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "obs_time_bary_corr"
+position = 16
+unit_in_file = "ns"
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "obs_time_rv"
+position = 17
+unit_in_file = "d"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = "d"
+meaning = "Observation time of the RV transit, in days counted from J2010.0 (TCB). The draft documentation is inconsistent on whether the correction to the barycentre is already applied: obs_time_bary_corr holds that correction; see docs/errata.md, open questions."
+page = "DR4-draft data model, pp. 983-984"
+tidy_name = "time"
+tidy_unit = "d"
+erratum = ""
+
+[[column]]
+name = "raw_radial_velocity_error"
+position = 18
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "radial_velocity_mc_error"
+position = 19
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "els_probability"
+position = 20
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 0
+length_max = 3
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_outlier_probability"
+position = 21
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_outlier_condition"
+position = 22
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "outlier_status"
+position = 23
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "vbroad"
+position = 24
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "vbroad_error"
+position = 25
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_flux"
+position = 26
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_flux_error"
+position = 27
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_mag"
+position = 28
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_mag_error"
+position = 29
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "grvs_zero_point"
+position = 30
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "expected_sig_to_noise"
+position = 31
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rv_systematic_corr"
+position = 32
+unit_in_file = "km.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

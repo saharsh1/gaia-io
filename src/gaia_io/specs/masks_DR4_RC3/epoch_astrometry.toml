@@ -1,0 +1,80 @@
+product = "epoch_astrometry"
+release = "DR4_RC3"
+
+# A preset is a cleaning step the caller chooses. Nothing here is applied by
+# default, and the stored file and the tidy table always hold every line.
+
+# Every measurement that exists, whether the Gaia solution used it or not.
+# Whether to follow the Gaia solution's choice is left to the caller:
+# `used_by_agis_al` stays in the tidy table as a column to select on.
+[[preset]]
+name = "all_valid_measurements"
+description = "Astrometric CCD measurements that exist: not the Sky Mapper, with a time, an angle, a position and a positive error. The Gaia solution's own selection is NOT applied."
+
+[[preset.rule]]
+name = "not_sky_mapper"
+function = "not_equal"
+columns = ["ccd_index"]
+value = 0.0
+reason = "Drop the Sky Mapper slot: it is never used along scan and its position error is underestimated."
+page = "DR4-draft data model, p. 185"
+
+[[preset.rule]]
+name = "finite"
+function = "is_finite"
+columns = ["time", "scan_angle", "centroid_pos_al", "centroid_pos_error_al"]
+value = 0.0
+reason = "Time, scan angle, position and position error must be numbers."
+page = ""
+
+[[preset.rule]]
+name = "positive_error"
+function = "is_positive"
+columns = ["centroid_pos_error_al"]
+value = 0.0
+reason = "A position error must be greater than zero."
+page = ""
+
+[[preset]]
+name = "as_gaia_orbits"
+description = "The cut of gaia-orbits' reduce_epoch_astrometry, rule for rule."
+
+[[preset.rule]]
+name = "used_by_agis"
+function = "is_set"
+columns = ["used_by_agis_al"]
+value = 0.0
+reason = "Keep the CCD measurements that the Gaia astrometric solution (AGIS) used."
+page = "DR4-draft data model, pp. 185-186"
+
+[[preset.rule]]
+name = "not_sky_mapper"
+function = "not_equal"
+columns = ["ccd_index"]
+value = 0.0
+reason = "Drop the Sky Mapper slot: it is never used along scan and its position error is underestimated."
+page = "DR4-draft data model, p. 185"
+
+[[preset.rule]]
+name = "finite"
+function = "is_finite"
+columns = ["time", "scan_angle", "centroid_pos_al", "centroid_pos_error_al"]
+value = 0.0
+reason = "Time, scan angle, position and position error must be numbers."
+page = ""
+
+[[preset.rule]]
+name = "positive_error"
+function = "is_positive"
+columns = ["centroid_pos_error_al"]
+value = 0.0
+reason = "A position error must be greater than zero."
+page = ""
+
+[[preset.rule]]
+name = "not_gross_outlier"
+function = "absolute_below"
+columns = ["centroid_pos_al"]
+value = 1000000.0
+reason = "Drop the gross position outliers the documentation warns about. The bound of 1e6 mas is the one gaia-orbits uses; it is far wider than a window (about 1100 mas) and is under review."
+page = "DR4-draft data model, p. 183"

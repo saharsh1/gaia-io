@@ -1,0 +1,13 @@
+product = "epoch_spectrum_rvs"
+release = "DR4_RC3"
+
+[[grid]]
+name = "wavelength"
+for_columns = ["flux", "flux_error"]
+start = 846.0
+step = 0.025
+count = 961
+unit = "nm"
+medium = ""
+meaning = "Wavelength of each sample. The draft documentation does not say whether it is in air or in vacuum; see docs/errata.md, open questions."
+page = "DR4-draft data model, pp. 993-994"

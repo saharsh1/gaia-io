@@ -1,0 +1,397 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_photometry"
+release = "DR4_RC3"
+generated_from_sources = 12
+generated_utc = "2026-11-21T22:37:39+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, p. 854"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_n_obs"
+position = 4
+unit_in_file = ""
+element_type = "int32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_obs_time"
+position = 5
+unit_in_file = "d"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_flux"
+position = 6
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_flux_error"
+position = 7
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_flux_over_error"
+position = 8
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_mag"
+position = 9
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_obs_time"
+position = 10
+unit_in_file = "d"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_flux"
+position = 11
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_flux_error"
+position = 12
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_flux_over_error"
+position = 13
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "bp_mag"
+position = 14
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_obs_time"
+position = 15
+unit_in_file = "d"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_flux"
+position = 16
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_flux_error"
+position = 17
+unit_in_file = "'electron'.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_flux_over_error"
+position = 18
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "rp_mag"
+position = 19
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_acq_flags"
+position = 20
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_proc_flags"
+position = 21
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "phot_ccd_proc_flags"
+position = 22
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 12
+length_max = 12
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "xp_ccd_info_flags"
+position = 23
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 2
+length_max = 2
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

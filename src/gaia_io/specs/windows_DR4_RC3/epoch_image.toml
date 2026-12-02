@@ -1,0 +1,28 @@
+product = "epoch_image"
+release = "DR4_RC3"
+added_column = "window"
+size_along_column = "n_samp_al"
+size_across_column = "n_samp_ac"
+page = "DR4-draft data model, pp. 207-208, 216"
+
+# A warning for truncated windows; nothing is cut. shape_af has one value
+# per along-scan sample of the 1-D windows of AF2 to AF9, the same for all
+# eight CCDs of a transit; it is empty for 2-D windows. The value 11 is a
+# full sample (across-scan offset 0, 12 pixels summed). Any other value is a
+# sample summed over fewer pixels, or (-1) an eliminated sample. The Sky
+# Mapper and AF1 are never truncated. n_samp_al and n_samp_ac give the
+# normal size also for a truncated window (p. 216).
+[truncation]
+column = "shape_af"
+full_value = 11
+slots = [2, 3, 4, 5, 6, 7, 8, 9]
+added_column = "window_truncated"
+page = "DR4-draft data model, pp. 202-203"
+
+[[samples]]
+column = "sm_samples"
+slots = [0]
+
+[[samples]]
+column = "af19_samples"
+slots = [1, 2, 3, 4, 5, 6, 7, 8, 9]

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaia-io"
+dynamic = ["version"]   # read from gaia_io.__version__, the single source
+description = "Retrieve, store and tidy Gaia DR4 products. Tables in, tables out: it returns what was measured (the Gaia products, and follow-up measurements that the user gives) and fits nothing."
+authors = [{name = "Sahar Shahaf"}]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+
+# The three. Everything in gaia_io imports from these and the standard
+# library only. No orblet, no scanlib, no specutils: this package sits below
+# every modelling package and depends on none of them.
+dependencies = [
+    "numpy>=2,<3",
+    "astropy>=7,<9",
+    "astroquery>=0.4.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+examples = ["matplotlib>=3.8", "nbformat>=5"]
+
+[project.scripts]
+gaia-io = "gaia_io.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "gaia_io.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gaia_io*"]
+
+[tool.setuptools.package-data]
+gaia_io = ["specs/*.toml", "specs/*/*.toml", "opendata_tables/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Plain `pytest` is offline. `pytest -m live` contacts the Gaia archive and
+# needs credentials; it never runs by default.
+addopts = "-m 'not live'"
+markers = [
+    "live: contacts the Gaia archive (network + credentials); opt-in",
+]

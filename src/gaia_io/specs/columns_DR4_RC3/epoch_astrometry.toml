@@ -1,0 +1,635 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_astrometry"
+release = "DR4_RC3"
+generated_from_sources = 12
+generated_utc = "2026-11-21T22:37:39+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, p. 178"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ra0"
+position = 4
+unit_in_file = "deg"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "dec0"
+position = 5
+unit_in_file = "deg"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "agis_source_excess_noise"
+position = 6
+unit_in_file = "mas"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "obs_time_tcb"
+position = 7
+unit_in_file = "ns"
+element_type = "int64"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = "ns"
+meaning = "Observation time at Gaia for each CCD, counted from J2010.0 (TCB). Not corrected to the barycentre: obs_time_bary_corr holds that correction."
+page = "DR4-draft data model, p. 180"
+tidy_name = "time"
+tidy_unit = "d"
+erratum = ""
+
+[[column]]
+name = "obs_time_bary_corr"
+position = 8
+unit_in_file = "ns"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "scan_pos_angle"
+position = 9
+unit_in_file = "deg"
+element_type = "float64"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = "deg"
+meaning = "Scan position angle for each CCD."
+page = "DR4-draft data model, pp. 180-181"
+tidy_name = "scan_angle"
+tidy_unit = "rad"
+erratum = ""
+
+[[column]]
+name = "zeta"
+position = 10
+unit_in_file = "deg"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "parallax_factor_al"
+position = 11
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "parallax_factor_ac"
+position = 12
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "colour_factor_al"
+position = 13
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "colour_factor_ac"
+position = 14
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "nu_eff_used_in_astrometry"
+position = 15
+unit_in_file = "um**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "nu_eff_error"
+position = 16
+unit_in_file = "um**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "centroid_pos_al"
+position = 17
+unit_in_file = "mas"
+element_type = "float64"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "centroid_pos_ac"
+position = 18
+unit_in_file = "mas"
+element_type = "unknown"
+cell = "array"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "calculated_pos_ac"
+position = 19
+unit_in_file = "mas"
+element_type = "float64"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "centroid_pos_error_al"
+position = 20
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "centroid_pos_error_ac"
+position = 21
+unit_in_file = "mas"
+element_type = "unknown"
+cell = "array"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "used_by_agis_al"
+position = 22
+unit_in_file = ""
+element_type = "bool"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "used_by_agis_ac"
+position = 23
+unit_in_file = ""
+element_type = "bool"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_acq_flags"
+position = 24
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_proc_flags"
+position = 25
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ccd_proc_flags"
+position = 26
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "multipeak"
+position = 27
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "blended"
+position = 28
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ipd_error_al"
+position = 29
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ipd_error_ac"
+position = 30
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_mag"
+position = 31
+unit_in_file = "mag"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_class"
+position = 32
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "gates"
+position = 33
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_dist_to_last_ci"
+position = 34
+unit_in_file = "pixel"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ac_rate"
+position = 35
+unit_in_file = "pixel.s**-1"
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sub_pixel_coord"
+position = 36
+unit_in_file = "pixel"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "mu"
+position = 37
+unit_in_file = "pixel"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "Across-scan pixel coordinate of the window centre on each CCD, truncated to an integer pixel (for 1-D and 2-D windows). The AF1 value is also in transit_id (transit_id_af1_reference_pixel_ac)."
+page = "DR4-draft data model, p. 196"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

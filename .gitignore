@@ -1,0 +1,41 @@
+# ── Data never enters this repository ────────────────────────────────────
+# The data root is set per machine (gaia_io.local.toml) and should sit
+# outside this folder. These rules are the second line of defence.
+/data/
+*.fits
+*.fit
+*.fits.gz
+*.csv
+*.ecsv
+*.vot
+*.votable
+*.parquet
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.zip
+datalink_output_*
+
+# ── Secrets and per-machine settings ─────────────────────────────────────
+*.local.toml
+*.local.yaml
+*.local.ipynb
+.env
+# The real credentials file is `credentials.local.txt` (two lines: user,
+# password; readable by its owner only). Only the example is tracked.
+credentials*
+!credentials.example.txt
+
+# ── Python ───────────────────────────────────────────────────────────────
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+CLAUDE.md
+.claude/

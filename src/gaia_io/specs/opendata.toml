@@ -1,0 +1,146 @@
+# The open-data examples: what `gaia_io.opendata` downloads and puts in place.
+# Everything here is public and needs no archive account.
+
+# The collection the command line and the front door use when none is named.
+collection = "open_prerelease"
+# The release whose column specifications describe the files.
+release = "DR4_RC3"
+
+# ESA's public pre-release of June 2026: the epoch astrometry of 12 sources,
+# one zip with one VOTable of all the sources.
+[astrometry]
+product = "epoch_astrometry"
+page = "https://www.cosmos.esa.int/web/gaia/dr4-prerelease"
+url = "https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/dr4-prerelease/gaia-dr4-prerelease-epoch-astrometry_2026-06-26.zip"
+# SHA-256 of the zip, recorded on 2026-11-23.
+sha256 = "07f0e8d9ac97a29ea376a0c7242de3124d2a08ad72aba0958d6575d94d35fa0b"
+member = "GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml"
+data_release = "Gaia DR4 pre-release (ESA, June 2026)"
+
+# The sources of the file (tests/PUBLIC_SOURCES.md).  name: "" if it has none.
+
+[[source]]
+source_id = 2237987199365376
+name = ""
+
+[[source]]
+source_id = 2309425390592896
+name = ""
+
+[[source]]
+source_id = 10973744521070720
+name = ""
+
+[[source]]
+source_id = 20694084440761600
+name = ""
+
+[[source]]
+source_id = 60730287810150016
+name = ""
+
+[[source]]
+source_id = 435469040545191680
+name = ""
+
+[[source]]
+source_id = 1457486023639239296
+name = "Gaia-4"
+
+[[source]]
+source_id = 1663617687609809280
+name = "LSPM J1324+6124"
+
+[[source]]
+source_id = 3926186255616949504
+name = ""
+
+[[source]]
+source_id = 3937211745905473024
+name = "HD 114762"
+
+[[source]]
+source_id = 4181040337841125632
+name = "HD 183633"
+
+[[source]]
+source_id = 4318465066420528000
+name = "Gaia BH3"
+
+# The follow-up RV tables of the examples.  Each is a text file and a recipe:
+# the arguments of followup.read_rv_text.
+# url, sha256  the address of a public file and its recorded SHA-256; both ""
+#              for a text file of the package (folder opendata_tables/),
+#              used where no public machine-readable file exists
+# instrument   optional: one instrument for all the rows, when the file has
+#              no instrument column
+# column_map   column of the file -> its meaning
+# origin       where the numbers come from (free text, for the reader)
+
+[[followup]]
+file = "bh3_ground_rvs_panuzzo2024_table6.txt"
+url = ""
+sha256 = ""
+source_id = 4318465066420528000
+dataset = "panuzzo2024"
+origin = "Table 6 of Panuzzo et al. (2024, A&A 686, L2), typed from the paper"
+time_reference = "bjd_utc"
+time_format = "jd"
+rv_unit = "km/s"
+rv_reference = "barycentric"
+source_id_release = "DR4"
+reference = "2024A&A...686L...2G"
+notes = "Table 6"
+[followup.column_map]
+bjd_utc = "time"
+rv_kms = "rv"
+rv_error_kms = "rv_error"
+instrument = "instrument"
+
+# The journal's machine-readable table.  It carries its units (m/s): astropy
+# converts from the unit of the file.  SHA-256 recorded on 2026-11-23.
+[[followup]]
+file = "ajada9e1t5_mrt.txt"
+url = "https://content.cld.iop.org/journals/1538-3881/169/2/107/revision1/ajada9e1t5_mrt.txt"
+sha256 = "72ed9999e832aff0e393c99269bec46bbcefd58499cb0c0d4f74f389108cfce2"
+source_id = 1457486023639239296
+dataset = "stefansson2025"
+origin = "Table 5 of Stefansson et al. (2025, AJ 169, 107), the machine-readable table of the journal"
+time_reference = "bjd_tdb"
+time_format = "jd"
+rv_unit = "m/s"
+rv_reference = "barycentric"
+source_id_release = "DR4"
+reference = "2025AJ....169..107S"
+notes = "Table 5; relative RVs"
+[followup.column_map]
+BJD = "time"
+RVel = "rv"
+e_RVel = "rv_error"
+Inst = "instrument"
+
+# The Gaia RVS epoch RVs of Gaia BH3, as the paper published them.  They go in
+# as a follow-up dataset with their own zero point: the archive product
+# epoch_rv_single has many more columns, and none is made up here.  The file
+# is the VizieR table as astroquery wrote it (ECSV, with its units).  It is
+# a file of the package because a VizieR answer holds the date of the
+# request and so has no fixed checksum.  Times: Julian date, TCB.
+[[followup]]
+file = "bh3_gaia_rvs_panuzzo2024_tableb2.txt"
+url = ""
+sha256 = ""
+source_id = 4318465066420528000
+dataset = "panuzzo2024_gaia_rvs"
+instrument = "Gaia_RVS"
+origin = "Table B.2 of Panuzzo et al. (2024, A&A 686, L2), from VizieR J/A+A/686/L2/tableb2"
+time_reference = "jd_tcb"
+time_format = "jd"
+rv_unit = "km/s"
+rv_reference = "barycentric"
+source_id_release = "DR4"
+reference = "2024A&A...686L...2G"
+notes = "Table B.2; Gaia RVS epoch RVs"
+[followup.column_map]
+ObsTime = "time"
+RV = "rv"
+e_RV = "rv_error"

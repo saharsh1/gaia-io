@@ -1,0 +1,499 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "mcmc_gsp_phot"
+release = "DR4_RC3"
+generated_from_sources = 11
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "nsamples"
+position = 3
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "teff"
+position = 4
+unit_in_file = "K"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "azero"
+position = 5
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "logg"
+position = 6
+unit_in_file = "log(cm.s**-2)"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "mh"
+position = 7
+unit_in_file = "''dex''"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ag"
+position = 8
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "abp"
+position = 9
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "arp"
+position = 10
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "av"
+position = 11
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "aj"
+position = 12
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ah"
+position = 13
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "aks"
+position = 14
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "aw1"
+position = 15
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "aw2"
+position = 16
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_g"
+position = 17
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_j"
+position = 18
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_h"
+position = 19
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_ks"
+position = 20
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_w1"
+position = 21
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "absmag_w2"
+position = 22
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "distancepc"
+position = 23
+unit_in_file = "pc"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ebpminrp"
+position = 24
+unit_in_file = "mag"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "log_pos"
+position = 25
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "log_lik"
+position = 26
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "radius"
+position = 27
+unit_in_file = "solRad"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "mass"
+position = 28
+unit_in_file = "solMass"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "logage"
+position = 29
+unit_in_file = "yr"
+element_type = "float32"
+cell = "array"
+length_min = 100
+length_max = 100
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

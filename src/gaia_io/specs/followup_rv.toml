@@ -1,0 +1,158 @@
+# The follow-up radial-velocity table: a convention of gaia-io for RVs that
+# the user gives, not a Gaia product.  It belongs to no release.
+# gaia_io.followup reads this file; the code holds none of these facts.
+
+# The folder: <data_root>/<collection>/<folder>/<source_id>/, beside the
+# release folders.  In it, one file per dataset: <rv_folder>/<dataset><file_suffix>,
+# and the user's own file, as given: <original_folder>/<dataset>/<its name>.
+folder = "followup"
+rv_folder = "rv"
+original_folder = "original"
+file_suffix = ".ecsv"                      # ECSV: plain text with units and types, readable by eye
+dataset_pattern = "^[A-Za-z0-9_.-]+$"      # a plain short name: letters, digits, '_', '-', '.'
+time_formats = ["jd", "mjd"]               # astropy Time formats accepted for the given times
+earliest_time = "1950-01-01T00:00:00"      # the plausible range of a given time (ISO text,
+latest_time = "2100-01-01T00:00:00"        #   read in the scale of the time reference)
+rv_references = ["barycentric", "heliocentric"]   # recorded, not converted
+source_id_releases = ["DR3", "DR4"]        # the release the source_id belongs to
+
+# The columns, in table order.
+# unit          astropy unit string; "" for none
+# dtype         "float64" | "str" | "bool"
+# may_be_empty  true: a text cell may be empty (FITS gives an empty text
+#               cell back as a missing value; it is read as empty text)
+
+[[column]]
+name = "bjd_tdb"
+unit = "d"
+dtype = "float64"
+may_be_empty = false
+meaning = "mid-exposure time, barycentric Julian date, TDB scale; computed"
+
+[[column]]
+name = "time_given"
+unit = "d"
+dtype = "float64"
+may_be_empty = false
+meaning = "the time as the user gave it, as a Julian date in the reference and scale of time_reference; kept for audit"
+
+[[column]]
+name = "rv"
+unit = "km / s"
+dtype = "float64"
+may_be_empty = false
+meaning = "radial velocity; positive = receding"
+
+[[column]]
+name = "rv_error"
+unit = "km / s"
+dtype = "float64"
+may_be_empty = false
+meaning = "the 1-sigma error as given; no jitter added"
+
+[[column]]
+name = "instrument"
+unit = ""
+dtype = "str"
+may_be_empty = false
+meaning = "the spectrograph"
+
+[[column]]
+name = "dataset"
+unit = ""
+dtype = "str"
+may_be_empty = false
+meaning = "where the rows came from; a plain short name"
+
+[[column]]
+name = "offset_group"
+unit = ""
+dtype = "str"
+may_be_empty = false
+meaning = "the rows that share one zero point; default <instrument>.<dataset>"
+
+[[column]]
+name = "time_reference"
+unit = ""
+dtype = "str"
+may_be_empty = false
+meaning = "the time reference of time_given, as the user gave it (a name of the time references below)"
+
+[[column]]
+name = "rv_reference"
+unit = ""
+dtype = "str"
+may_be_empty = false
+meaning = "barycentric or heliocentric; recorded, not converted"
+
+[[column]]
+name = "reference"
+unit = ""
+dtype = "str"
+may_be_empty = true
+meaning = "bibcode or observer; may be empty"
+
+[[column]]
+name = "notes"
+unit = ""
+dtype = "str"
+may_be_empty = true
+meaning = "free text; may be empty"
+
+[[column]]
+name = "keep"
+unit = ""
+dtype = "bool"
+may_be_empty = false
+meaning = "the user's selection, default true; the converter never drops a row"
+
+# The time references accepted.  Any other (a geocentric time, for example)
+# is refused.
+# scale  the astropy time scale of the given numbers
+
+[[time_reference]]
+name = "bjd_tdb"
+scale = "tdb"
+meaning = "barycentric Julian date, TDB scale: kept as given"
+
+[[time_reference]]
+name = "bjd_utc"
+scale = "utc"
+meaning = "barycentric Julian date, UTC scale: the scale is changed to TDB by astropy"
+
+[[time_reference]]
+name = "hjd_utc"
+scale = "utc"
+meaning = "heliocentric Julian date, UTC scale: the scale is changed to TDB by astropy; the Sun-to-barycentre light time stays in"
+
+[[time_reference]]
+name = "jd_tcb"
+scale = "tcb"
+meaning = "Julian date, TCB scale, as Gaia gives its observation times: the scale is changed to TDB by astropy; no light-time correction is made"
+
+# The metadata keys of the table, in order.
+# level  "source":  the same for every dataset of a source
+#        "version": describes the writing of the table
+# What describes one dataset (its time reference, its RV reference, its
+# reference and its notes) is a column, one value per row, so that datasets
+# of different origin can share one table.
+
+[[metadata]]
+name = "source_id"
+level = "source"
+meaning = "the Gaia source identifier"
+
+[[metadata]]
+name = "source_id_release"
+level = "source"
+meaning = "the release the source_id belongs to"
+
+[[metadata]]
+name = "converter_version"
+level = "version"
+meaning = "the gaia-io version that made the table"
+
+[[metadata]]
+name = "written_utc"
+level = "version"
+meaning = "when the table was made (ISO 8601, UTC)"

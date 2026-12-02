@@ -1,0 +1,27 @@
+product = "epoch_spectrum_rvs"
+release = "DR4_RC3"
+
+[[code]]
+column = "normalisation_method"
+added_column = "normalisation_method_name"
+page = "DR4-draft data model, pp. 996-997"
+
+[[code.value]]
+value = 0
+name = "not_normalised"
+meaning = "The spectrum is not normalised. This is the case for double-line spectra."
+
+[[code.value]]
+value = 2
+name = "spurious_flux"
+meaning = "About ten spectra have spurious flux and flux_error values."
+
+[[code.value]]
+value = 3
+name = "divided_by_median"
+meaning = "The spectrum is divided by its median. This is the normal case."
+
+[[code.value]]
+value = 4
+name = "negative_median_not_normalised"
+meaning = "The median is negative, so the spectrum is not normalised. The quality is poor."

@@ -1,0 +1,27 @@
+# The public Gaia archive, Gaia DR3.  Anyone may read it: no account.
+# Catalogue queries only (gaia-io query, gio.query, gio.query_to_store):
+# the products and the specification files of this package describe DR4.
+
+name = "DR3"
+data_release = "Gaia DR3"
+tap_server = "https://gea.esac.esa.int/"
+data_server = "https://gea.esac.esa.int/"
+schema = "gaiadr3"
+# Not used: a product fetch on this release is refused.
+data_structure = "INDIVIDUAL"
+
+public = true
+
+# specifications  "": no specification files; products are refused
+specifications = ""
+
+default = false
+
+# The limits of an anonymous user of this archive (Gaia archive user quotas,
+# https://www.cosmos.esa.int/web/gaia-users/archive/collaborate, read
+# 2026-11-23; a signed-in user has no row limit and 120 minutes).
+# anonymous_row_limit     the most rows of one query result; a longer result
+#                         is cut and marked QUERY_STATUS OVERFLOW
+# anonymous_time_limit_s  the query is stopped after this many seconds
+anonymous_row_limit = 50000
+anonymous_time_limit_s = 60

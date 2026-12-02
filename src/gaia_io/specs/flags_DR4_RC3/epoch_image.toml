@@ -1,0 +1,92 @@
+# Bits of the acquisition-flag columns of the epoch images.
+# Both are "byte[10] array" in the data model: one byte per detector slot
+# (slot 0 = Sky Mapper, 1 to 9 = AF1 to AF9). Tidy unpacks them to one
+# value per line, then decodes each line.
+# The files store each byte in a 16-bit integer, sign-extended: a byte with
+# bit 7 set is stored as a negative number (0xD0 as -48, measured on the
+# stored files on 2026-11-29). value_bits = 8 reads the stored number as
+# its byte.
+# Bit n has the value 2**n (bit_offset = 0): the data model gives the hex
+# mask of each bit (bit 7 = 0x80).
+product = "epoch_image"
+release = "DR4_RC3"
+
+[[flag]]
+column = "ccd_acq_flags"
+prefix = "acq"
+bit_offset = 0
+value_bits = 8
+page = "DR4-draft data model, p. 205"
+
+[[flag.bit]]
+bit = 7
+name = "window_missing"
+meaning = "Window missing: all samples are zero (for example AF9 of row 4, which does not exist, a switched-off CCD, or a full overlap in an inter-field conflict)."
+
+[[flag.bit]]
+bit = 6
+name = "wide_window"
+meaning = "Wide window (0 = narrow). Only distinguishes AF windows of class 2 or 3; always 1 for the Sky Mapper, for 2-D windows (class 0 or 1) and for truncated AF windows. Normal, not a problem."
+
+[[flag.bit]]
+bit = 5
+name = "ccd_edge"
+meaning = "Window at the CCD edge: acquired with fewer across-scan pixels than usual."
+
+[[flag.bit]]
+bit = 4
+name = "samples_eliminated"
+meaning = "Some samples of the window were eliminated, for example by an inter-field conflict."
+
+[[flag.bit]]
+bit = 3
+name = "aocs_update"
+meaning = "The window is affected by an AOCS update. Not applicable to the Sky Mapper and AF1."
+
+[[flag.bit]]
+bit = 2
+name = "multiple_gates"
+meaning = "The window is affected by more than one gate. Not applicable to the Sky Mapper."
+
+[[flag.bit]]
+bit = 1
+name = "charge_injection"
+meaning = "A charge injection in the last half of the window. Not applicable to the Sky Mapper."
+
+[[flag.bit]]
+bit = 0
+name = "abnormal_charge_injection"
+meaning = "The charge injection before the window is abnormal, mainly because it interacted with a gate (shortened, and farther in TDI from the injection before it). Not applicable to the Sky Mapper."
+
+[[flag]]
+column = "gates"
+prefix = "gate"
+bit_offset = 0
+value_bits = 8
+page = "DR4-draft data model, pp. 205-206"
+
+[[flag.bit]]
+bit = 7
+name = "reconstructed"
+meaning = "The gate used in the image parameter determination differs from the one in the raw record: the pre-processing reconstructed it from the on-board configuration (CDB) and the observations around it."
+
+[[flag.bit]]
+bit = 6
+name = "differs_from_cdb"
+meaning = "The window was acquired with a gate other than the one of the on-board configuration (CDB). About 99 % of the cases are identified; windows close to the across-scan edge of a CCD may be missed."
+
+[[flag.bit]]
+bit = 5
+name = "multiple"
+meaning = "Multiple gates in this window. Not applicable to the Sky Mapper."
+
+[[flag.bit]]
+bit = 4
+name = "release"
+meaning = "The window is affected by a gate release. Not applicable to the Sky Mapper."
+
+[[flag.field]]
+name = "number"
+lowest_bit = 0
+bit_count = 4
+meaning = "Gate number of the central sample of the window: 0 = no gate (4500 lines), 1 = the shortest gate (2 lines) to 12 = the longest gate (2900 lines). The Sky Mapper is always 12 (its permanent gate)."

@@ -1,0 +1,26 @@
+# Per-machine settings for gaia-io.
+#
+# Copy this file to `gaia_io.local.toml` (git-ignored) and edit it.
+# The environment variable GAIA_IO_DATA_ROOT, when set, wins over this file.
+#
+# Every function of the package takes its store explicitly. This file is
+# only what `gaia_io.default_store()` and the command line read, so that
+# the data root is defined once per machine and not typed in every script.
+
+[store]
+# Where downloaded products go. Keep it OUTSIDE every git repository.
+# During the set-up of the package a temporary folder is fine; the formal
+# place is decided later (docs/data_tree.md).
+data_root = "~/gaia_io_data_TEMPORARY"
+
+[archive]
+# Which release record to use (see src/gaia_io/specs/).
+release = "DR4_RC3"
+
+[credentials]
+# Path of the credentials file. A relative path is relative to the folder of
+# THIS file. The credentials file has two lines (user, password) and
+# owner-only permissions (chmod 600). Copy credentials.example.txt to
+# credentials.local.txt and edit it. The password is never stored in this TOML.
+# Set file = "" to be asked at login instead.
+file = "credentials.local.txt"

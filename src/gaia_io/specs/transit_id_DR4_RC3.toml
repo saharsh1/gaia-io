@@ -1,0 +1,86 @@
+# The parts of the transit identifier, transit_id (a 64-bit integer).
+# Every part is read as  offset + scale * ((transit_id >> shift) & mask).
+# The shifts and masks are written as the data model writes them.
+#
+# Field of view: the data model writes "1 + (transit_id >> 15) & 0x03".
+# Read with the precedence of C, Java and Python, that is
+# "(1 + (transit_id >> 15)) & 0x03". The reading used here is
+# "1 + ((transit_id >> 15) & 0x03)". The two agree when the two bits are 0,
+# 1 or 2, and differ only when they are 3 (0 against 4). The stored data
+# hold only 0 and 1, which match the field of view from the timing of the
+# transits; any other value is masked in the tidy table and counted in
+# the tidy record (allowed = [1, 2]).
+# See docs/errata.md, E003.
+#
+# Checked against independent stored columns (2026-11-29):
+# - time: follows obs_time_tcb of epoch_astrometry in a straight line of
+#   slope 1 (a shift wrong by one bit gives a slope of 2 or 0.5);
+# - field of view: equals the field of view from the pairing of transit
+#   times (the following field 106.5 minutes after the preceding one);
+# - CCD row: equals the column ccd_row of epoch_image;
+# - AF1 reference pixel: equals mu of epoch_astrometry on the AF1 line, to
+#   within 1 pixel (mu is the window centre truncated to an integer pixel).
+#
+# The same text is in the data model of every table below; the page of each
+# table is in the `page` key of its transit_id column, in
+# columns_DR4_RC3/<product>.toml.
+release = "DR4_RC3"
+column = "transit_id"
+page = "DR4-draft data model, p. 199 (epoch_image); the same text in every table listed"
+erratum = "E003"
+
+# Tidy adds the parts to the tidy table of these products.
+products = [
+    "epoch_astrometry",
+    "epoch_image",
+    "epoch_photometry",
+    "epoch_photometry_ccd",
+    "epoch_rv_single",
+    "epoch_spectrum_rvs",
+    "epoch_spectrum_xp",
+    "epoch_spectrum_xp_crowding",
+    "epoch_flags_nss",
+    "epoch_flags_vari",
+]
+
+[[part]]
+added_column = "transit_id_obmt"
+shift = 17
+mask = 0x000003FFFFFFFFFF
+scale = 204800
+offset = 0
+unit = "ns"
+allowed = []
+meaning = "On-board mission time (OBMT) of the transit, from transit_id."
+
+[[part]]
+added_column = "transit_id_field_of_view"
+shift = 15
+mask = 0x03
+scale = 1
+offset = 1
+unit = ""
+allowed = [1, 2]
+meaning = "Field of view (telescope) of the transit, from transit_id: 1 = preceding, 2 = following."
+
+[[part]]
+added_column = "transit_id_ccd_row"
+shift = 12
+mask = 0x07
+scale = 1
+offset = 0
+unit = ""
+# The focal plane has 7 CCD rows; the three bits can also hold 0, which is
+# no row. A 0 is masked in the tidy table and counted in the tidy record.
+allowed = [1, 2, 3, 4, 5, 6, 7]
+meaning = "CCD row of the transit, from transit_id: 1 to 7, the row of the focal plane that the source crossed."
+
+[[part]]
+added_column = "transit_id_af1_reference_pixel_ac"
+shift = 0
+mask = 0x0FFF
+scale = 1
+offset = 0
+unit = "pix"
+allowed = []
+meaning = "Across-scan reference acquisition pixel in strip AF1, from transit_id: the across-scan centre of the AF1 window (odd if just below the mid-point of the window, even if just above)."

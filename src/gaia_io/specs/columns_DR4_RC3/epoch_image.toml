@@ -1,0 +1,601 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_image"
+release = "DR4_RC3"
+generated_from_sources = 12
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, p. 199"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ra0"
+position = 4
+unit_in_file = "deg"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "dec0"
+position = 5
+unit_in_file = "deg"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ccd_row"
+position = 6
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "CCD row of the transit, 1 to 7. The same value is encoded in transit_id."
+page = "DR4-draft data model, p. 200"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "res_ref_time"
+position = 7
+unit_in_file = "50ns"
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "object_type"
+position = 8
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "g_class"
+position = 9
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "af19_centring"
+position = 10
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 1
+length_max = 1
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "shape_af"
+position = 11
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 0
+length_max = 18
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Shape of the AF2-9 one-dimensional windows, one value per along-scan sample (the same for AF2 to AF9): the 4 high bits give the across-scan offset of the first pixel, the 4 low bits the across-scan length minus 1; -1 means the sample was eliminated (its samples are zero); 11 is the nominal window. Empty for 2-D windows."
+page = "DR4-draft data model, pp. 202-203"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "aocs_update"
+position = 12
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "AOCS update during each window, one byte per detector slot: 0 = none (the window is rectangular); -1 = unexpected; otherwise bits 0-4 give the first affected line and bits 5-7 the across-scan shift plus 4. Always 0 for the Sky Mapper and AF1."
+page = "DR4-draft data model, pp. 203-204"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_acq_flags"
+position = 13
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Acquisition flags of the transit (16 bits): AF2-9 windows 1-D or 2-D, full or trimmed across scan; BP or RP window missing or truncated; the xp_offset counter. Not decoded by tidy."
+page = "DR4-draft data model, p. 204"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ccd_acq_flags"
+position = 14
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "Acquisition flags, one byte per detector slot: window missing, wide window, at the CCD edge, samples eliminated, AOCS update, multiple gates, charge injection, abnormal charge injection. Tidy decodes them as acq_* (flags_DR4_RC3/epoch_image.toml)."
+page = "DR4-draft data model, p. 205"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "gates"
+position = 15
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "Gate information, one byte per detector slot: the gate number of the central sample (0 = no gate) and four flags (reconstructed, differs from the on-board configuration, multiple gates, gate release). Tidy decodes them as gate_* (flags_DR4_RC3/epoch_image.toml)."
+page = "DR4-draft data model, pp. 205-206"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "al_win_coord"
+position = 16
+unit_in_file = "0.9828e-3s"
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ac_win_coord"
+position = 17
+unit_in_file = "pixel"
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sm_samples"
+position = 18
+unit_in_file = "''electron''"
+element_type = "float32"
+cell = "array"
+length_min = 60
+length_max = 240
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Pixel samples of the Sky Mapper window of the transit, along-scan line by line."
+page = "DR4-draft data model, pp. 197-219"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "af19_samples"
+position = 19
+unit_in_file = "''electron''"
+element_type = "float32"
+cell = "array"
+length_min = 90
+length_max = 1836
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Pixel samples of the windows of AF1 to AF9 one after another, each along-scan line by line."
+page = "DR4-draft data model, pp. 197-219"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "background"
+position = 20
+unit_in_file = "'electron'.s**-1.pixel**-1"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "background_err"
+position = 21
+unit_in_file = "'electron'.s**-1.pixel**-1"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_proc_flags"
+position = 22
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Processing flags of the transit: the image parameter determination strategy and the bias mode. Not decoded by tidy."
+page = "DR4-draft data model, pp. 209-211"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ccd_proc_flags"
+position = 23
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 20
+length_max = 20
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Findings of the image parameter determination for each CCD, in sets of 10 values (one per detector slot). Not decoded by tidy."
+page = "DR4-draft data model, pp. 211-214"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "ccd_proc_geom"
+position = 24
+unit_in_file = ""
+element_type = "int32"
+cell = "array"
+length_min = 1
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "scan_pos_angle"
+position = 25
+unit_in_file = "deg"
+element_type = "float64"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = "deg"
+meaning = "Scan position angle for each CCD."
+page = "DR4-draft data model, pp. 197-219"
+tidy_name = "scan_angle"
+tidy_unit = "rad"
+erratum = ""
+
+[[column]]
+name = "parallax_factor_al"
+position = 26
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "parallax_factor_ac"
+position = 27
+unit_in_file = ""
+element_type = "float32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "n_samp_al"
+position = 28
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "Number of samples along scan in the window of each detector slot."
+page = "DR4-draft data model, pp. 197-219"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "n_samp_ac"
+position = 29
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = "Number of samples across scan in the window of each detector slot."
+page = "DR4-draft data model, pp. 197-219"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sample_pos_al"
+position = 30
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sample_pos_ac"
+position = 31
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sample_size_al"
+position = 32
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "sample_size_ac"
+position = 33
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "shear_term_al"
+position = 34
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "shear_term_ac"
+position = 35
+unit_in_file = "mas"
+element_type = "float32"
+cell = "array"
+length_min = 10
+length_max = 10
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_ccd"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

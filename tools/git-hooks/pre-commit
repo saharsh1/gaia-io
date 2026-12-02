@@ -1,0 +1,57 @@
+#!/bin/sh
+# pre-commit hook of gaia-io: refuse to commit data files, secrets or large files.
+#
+# It looks at every staged file that is added, copied or modified, and refuses
+# the commit (exit 1) when a file breaks one of three rules:
+#   (a) data file type: the name ends in .fits .fit .fits.gz .csv .ecsv .vot
+#       .votable .parquet .h5 .hdf5 .pkl .pickle .npy .npz .zip (any letter case);
+#   (b) secret or per-machine file: the name starts with "credentials" (except
+#       credentials.example.txt) or matches *.local.*;
+#   (c) size: the staged file is larger than 500000 bytes.
+# A file name that holds a new-line character is not handled.
+# Each case pattern starts with "(": the /bin/sh of macOS (bash 3.2) cannot
+# parse a case statement inside $( ... ) without it.
+
+maximum_bytes=500000
+
+staged_files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACM)
+
+problems=$(printf '%s\n' "$staged_files" | while IFS= read -r file; do
+    if [ -z "$file" ]; then
+        continue
+    fi
+    base=$(basename "$file")
+    lower=$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')
+
+    case "$lower" in
+        (*.fits|*.fit|*.fits.gz|*.csv|*.ecsv|*.vot|*.votable|*.parquet|*.h5|*.hdf5|*.pkl|*.pickle|*.npy|*.npz|*.zip)
+            printf '%s\n' "rule (a), data file type: $file"
+            ;;
+    esac
+
+    case "$base" in
+        (credentials.example.txt)
+            ;;
+        (credentials*)
+            printf '%s\n' "rule (b), credentials file: $file"
+            ;;
+    esac
+
+    case "$base" in
+        (*.local.*)
+            printf '%s\n' "rule (b), per-machine file: $file"
+            ;;
+    esac
+
+    size=$(git cat-file -s ":$file" 2>/dev/null)
+    if [ -n "$size" ] && [ "$size" -gt "$maximum_bytes" ]; then
+        printf '%s\n' "rule (c), larger than $maximum_bytes bytes ($size): $file"
+    fi
+done)
+
+if [ -n "$problems" ]; then
+    printf '%s\n' "pre-commit: commit refused by tools/git-hooks/pre-commit" >&2
+    printf '%s\n' "$problems" >&2
+    exit 1
+fi
+exit 0

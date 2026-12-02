@@ -1,0 +1,98 @@
+# The named catalogue queries of release DR4_RC3. One [[query]] table per
+# query. gaia_io.catalogue reads this file; fetch_catalogue runs the queries
+# of the groups it is given, and stores each result under the query's name.
+#
+# name     the name of the stored catalogue result
+# group    "basic": the source row, its product flags and its DR3 neighbours
+#          "sed":   the photometry an SED fit needs
+#          (default_groups below says which run when none is named)
+# id_kind  "release": {ids} are the source ids of the list (this release)
+#          "dr3":     {ids} are Gaia DR3 source ids, read from the stored
+#                     result named in [dr3_ids] below
+# adql     the query text; {schema} is the release schema, {ids} the ids
+#
+# Facts about the archive, checked on 2026-11-22:
+# - This release has no cross-match table to 2MASS or AllWISE. Its table
+#   dr3_neighbourhood links each source to Gaia DR3 sources; the DR3
+#   cross-match tables and the 2MASS and AllWISE rows are reached from there.
+# - The archive refuses the ADQL function LOWER().
+# - tap_schema.tables does not list the tables of the release schema; the
+#   TAP /tables list of the archive client does.
+
+# The groups run when the caller names none (the command line's fetch runs
+# them after the products).
+default_groups = ["basic"]
+
+# Where the DR3 ids come from: the column `column` of the stored result
+# `query`, on the rows whose `key_column` is a source id of the list. Every
+# DR3 neighbour is kept, not only the probable match: the choice of the
+# match is a cut, and it belongs to the caller.
+[dr3_ids]
+query = "dr3_neighbourhood"
+key_column = "source_id"
+column = "dr3_source_id"
+
+[[query]]
+name = "gaia_source"
+group = "basic"
+id_kind = "release"
+adql = "SELECT * FROM {schema}.gaia_source WHERE source_id IN {ids}"
+
+[[query]]
+name = "all_source_flags"
+group = "basic"
+id_kind = "release"
+adql = "SELECT * FROM {schema}.all_source_flags WHERE source_id IN {ids}"
+
+[[query]]
+name = "dr3_neighbourhood"
+group = "basic"
+id_kind = "release"
+adql = "SELECT * FROM {schema}.dr3_neighbourhood WHERE source_id IN {ids}"
+
+[[query]]
+# Synthetic photometry from the XP spectra, computed by DPAC. A source has a
+# row only if the table has one (6 of the 12 public sources on 2026-11-22).
+name = "synthetic_photometry_gspc"
+group = "sed"
+id_kind = "release"
+adql = "SELECT * FROM {schema}.synthetic_photometry_gspc WHERE source_id IN {ids}"
+
+[[query]]
+name = "dr3_allwise_best_neighbour"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT * FROM gaiadr3.allwise_best_neighbour WHERE source_id IN {ids}"
+
+[[query]]
+name = "dr3_allwise_neighbourhood"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT * FROM gaiadr3.allwise_neighbourhood WHERE source_id IN {ids}"
+
+[[query]]
+# The AllWISE row of each DR3 best neighbour, with the DR3 id beside it.
+name = "dr3_allwise_rows"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT b.source_id AS dr3_source_id, a.* FROM gaiadr3.allwise_best_neighbour AS b JOIN gaiadr1.allwise_original_valid AS a ON a.allwise_oid = b.allwise_oid WHERE b.source_id IN {ids}"
+
+[[query]]
+name = "dr3_tmass_best_neighbour"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT * FROM gaiadr3.tmass_psc_xsc_best_neighbour WHERE source_id IN {ids}"
+
+[[query]]
+name = "dr3_tmass_neighbourhood"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT * FROM gaiadr3.tmass_psc_xsc_neighbourhood WHERE source_id IN {ids}"
+
+[[query]]
+# The 2MASS point-source row of each DR3 best neighbour, through the join
+# table of DR3, with the DR3 id beside it.
+name = "dr3_tmass_rows"
+group = "sed"
+id_kind = "dr3"
+adql = "SELECT b.source_id AS dr3_source_id, t.* FROM gaiadr3.tmass_psc_xsc_best_neighbour AS b JOIN gaiadr3.tmass_psc_xsc_join AS j ON j.clean_tmass_psc_xsc_oid = b.clean_tmass_psc_xsc_oid JOIN gaiadr1.tmass_original_valid AS t ON t.designation = j.original_psc_source_id WHERE b.source_id IN {ids}"

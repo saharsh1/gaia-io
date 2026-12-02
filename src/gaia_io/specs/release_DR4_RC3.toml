@@ -1,0 +1,27 @@
+# Pre-release server record for Gaia DR4_RC3.
+# data_structure was called "RAW" before the server deprecated it
+# (docs/errata.md E001).
+#
+# data_release and schema: until 2026-11-30 the pre-release server knew this
+# release as "Gaia DR4_RC3", in the schema "user_dr4rc3".  From that day it
+# serves the same content under the names of the public release, "Gaia DR4"
+# and "gaiadr4", and refuses the old names (docs/errata.md E004).  The name
+# of the record, of its folders and of its specifications stays DR4_RC3.
+
+name = "DR4_RC3"
+data_release = "Gaia DR4"
+tap_server = "https://geapre.esac.esa.int/"
+data_server = "https://geapre.esac.esa.int/"
+schema = "gaiadr4"
+data_structure = "DATAMODEL_GAIA"
+
+# public  false: the release needs an archive account; an anonymous session
+#         is refused before any call.  true: anyone may read it.
+public = false
+
+# specifications  the set of specification files (columns_DR4_RC3/, ...)
+specifications = "DR4_RC3"
+
+# default  true: the release used when GAIA_IO_RELEASE and the settings file
+#          name none.  Exactly one record is the default.
+default = false

@@ -1,0 +1,37 @@
+product = "epoch_spectrum_rvs"
+release = "DR4_RC3"
+
+# A preset is a cleaning step the caller chooses. Nothing here is applied by
+# default, and the stored file and the tidy table always hold every line.
+
+[[preset]]
+name = "as_gaia_orbits"
+description = "The cut gaia-orbits applies to epoch spectra: drop the spectra that the archive marks as contaminated."
+
+[[preset.rule]]
+name = "not_contaminated"
+function = "equal"
+columns = ["is_contaminated"]
+value = 0.0
+reason = "Drop the spectra that the archive marks as contaminated and not deblended."
+page = "DR4-draft data model, pp. 993-997"
+
+[[preset]]
+name = "normalised_only"
+description = "As as_gaia_orbits, and keep only the spectra that are divided by their median."
+
+[[preset.rule]]
+name = "not_contaminated"
+function = "equal"
+columns = ["is_contaminated"]
+value = 0.0
+reason = "Drop the spectra that the archive marks as contaminated and not deblended."
+page = "DR4-draft data model, pp. 993-997"
+
+[[preset.rule]]
+name = "normalised"
+function = "equal"
+columns = ["normalisation_method"]
+value = 3.0
+reason = "Keep only the spectra that are divided by their median. An unnormalised spectrum enters a co-added template at the wrong scale."
+page = "DR4-draft data model, pp. 996-997"

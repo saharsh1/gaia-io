@@ -1,0 +1,44 @@
+# The public Gaia archive, Gaia DR4 (released on 2026-12-02, 12:00 CET).
+#
+# Confirmed on 2026-12-02: the server and the schema, by one anonymous query
+# (`pytest -m live tests/test_public_dr4_live.py`).
+# NOT confirmed yet: the two lines marked "expected".  Only a product request
+# uses them, and in the first minutes of the release the product service
+# answered HTTP 503 (service unavailable).  They follow the pre-release
+# server (release_DR4_RC3.toml).  When a product fetch has passed, remove
+# the marks and this paragraph.
+
+name = "DR4"
+
+# expected (used by product requests): the public releases so far are
+# "Gaia DR2", "Gaia DR3"
+data_release = "Gaia DR4"
+
+# the public archive, as for DR3
+tap_server = "https://gea.esac.esa.int/"
+data_server = "https://gea.esac.esa.int/"
+
+# confirmed on 2026-12-02 by an anonymous query on gaiadr4.gaia_source
+schema = "gaiadr4"
+
+# expected (used by product requests): the name the pre-release server asks
+# for (docs/errata.md E001)
+data_structure = "DATAMODEL_GAIA"
+
+public = true
+
+# The specification files of the pre-release describe the products until a
+# difference is found; then DR4 gets its own set.
+specifications = "DR4_RC3"
+
+# default  true: the release used when GAIA_IO_RELEASE and the settings file
+#          name none.  Exactly one record is the default.  A store of this
+#          release is in the folder DR4; stores made on the pre-release
+#          server are in DR4_RC3 folders and are reached with
+#          release="DR4_RC3" or GAIA_IO_RELEASE=DR4_RC3.
+default = true
+
+# The limits of an anonymous user of the public archive, as for DR3
+# (release_DR3.toml gives the source).  Not measured on DR4.
+anonymous_row_limit = 50000
+anonymous_time_limit_s = 60

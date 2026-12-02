@@ -1,0 +1,142 @@
+product = "epoch_image"
+release = "DR4_RC3"
+
+# A preset is a cleaning step the caller chooses. Nothing here is applied by
+# default, and the stored file and the tidy table always hold every line.
+# The columns acq_* and gate_* are added by tidy from the flag file
+# flags_DR4_RC3/epoch_image.toml.
+
+# Windows of the astrometric CCDs whose acquisition flags mark nothing
+# unusual. Bit 6 of ccd_acq_flags ("wide window") is normal and not used.
+# On the AF slots this keeps exactly the lines with
+#   (ccd_acq_flags & 0xBF) == 0 and gates == 0.
+# The last two rules drop a line whose stored flag number is not a byte
+# (outside -128..255): its bits cannot be trusted. On a valid byte they
+# remove nothing.
+# Truncated windows are kept: no acquisition flag marks them, and no rule
+# here reads shape_af. The tidy column window_truncated marks them (see
+# windows_DR4_RC3/epoch_image.toml); a caller who wants them out filters on
+# that column.
+[[preset]]
+name = "usable_windows"
+description = "Windows of AF1 to AF9 with no acquisition flag set except 'wide window', and no gate: not missing, not at the CCD edge, no eliminated samples, no AOCS update, no multiple gates, no charge injection, no gate, and both stored flag numbers are bytes. Truncated windows are kept (see the column window_truncated)."
+
+[[preset.rule]]
+name = "not_sky_mapper"
+function = "not_equal"
+columns = ["ccd_index"]
+value = 0.0
+reason = "Drop the Sky Mapper slot: its gate is always 12 and several acquisition flags do not apply to it."
+page = "DR4-draft data model, pp. 205-206"
+
+[[preset.rule]]
+name = "window_not_missing"
+function = "equal"
+columns = ["acq_window_missing"]
+value = 0.0
+reason = "Drop missing windows: all samples are zero."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "not_at_ccd_edge"
+function = "equal"
+columns = ["acq_ccd_edge"]
+value = 0.0
+reason = "Drop windows at the CCD edge: acquired with fewer pixels across scan than usual, so part of the light of the source is outside the window."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "no_samples_eliminated"
+function = "equal"
+columns = ["acq_samples_eliminated"]
+value = 0.0
+reason = "Drop windows with eliminated samples (for example by an inter-field conflict): the eliminated samples are zero."
+page = "DR4-draft data model, pp. 202-203, 205"
+
+[[preset.rule]]
+name = "no_aocs_update"
+function = "equal"
+columns = ["acq_aocs_update"]
+value = 0.0
+reason = "Drop windows affected by an AOCS update: the window is not rectangular on the sky."
+page = "DR4-draft data model, pp. 203-205"
+
+[[preset.rule]]
+name = "no_multiple_gates_acquisition"
+function = "equal"
+columns = ["acq_multiple_gates"]
+value = 0.0
+reason = "Drop windows affected by more than one gate: the exposure differs along the window."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "no_charge_injection"
+function = "equal"
+columns = ["acq_charge_injection"]
+value = 0.0
+reason = "Drop windows with a charge injection in their last half: some samples hold the injected charge, not the light of the source."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "no_abnormal_charge_injection"
+function = "equal"
+columns = ["acq_abnormal_charge_injection"]
+value = 0.0
+reason = "Drop windows after an abnormal charge injection (one that interacted with a gate)."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "gate_not_reconstructed"
+function = "equal"
+columns = ["gate_reconstructed"]
+value = 0.0
+reason = "Drop windows whose gate the pre-processing had to reconstruct."
+page = "DR4-draft data model, p. 206"
+
+[[preset.rule]]
+name = "gate_as_configured"
+function = "equal"
+columns = ["gate_differs_from_cdb"]
+value = 0.0
+reason = "Drop windows acquired with a gate other than the one of the on-board configuration."
+page = "DR4-draft data model, p. 206"
+
+[[preset.rule]]
+name = "no_multiple_gates"
+function = "equal"
+columns = ["gate_multiple"]
+value = 0.0
+reason = "Drop windows with multiple gates."
+page = "DR4-draft data model, p. 206"
+
+[[preset.rule]]
+name = "no_gate_release"
+function = "equal"
+columns = ["gate_release"]
+value = 0.0
+reason = "Drop windows affected by a gate release."
+page = "DR4-draft data model, p. 206"
+
+[[preset.rule]]
+name = "no_gate"
+function = "equal"
+columns = ["gate_number"]
+value = 0.0
+reason = "Drop gated windows: a gate shortens the exposure (gate 0 is the full 4500 lines), so the flux scale differs from that of the other windows."
+page = "DR4-draft data model, p. 206"
+
+[[preset.rule]]
+name = "acquisition_flags_readable"
+function = "equal"
+columns = ["acq_unknown_bit"]
+value = 0.0
+reason = "Drop windows whose stored ccd_acq_flags number is not a byte: the data model defines the column as one byte per CCD, so the flags of such a window cannot be read."
+page = "DR4-draft data model, p. 205"
+
+[[preset.rule]]
+name = "gate_flags_readable"
+function = "equal"
+columns = ["gate_unknown_bit"]
+value = 0.0
+reason = "Drop windows whose stored gates number is not a byte: the data model defines the column as one byte per CCD, so the gate of such a window cannot be read."
+page = "DR4-draft data model, pp. 205-206"

@@ -1,0 +1,210 @@
+# Facts below are written by tools/snapshot_schema.py.
+# The hand keys (kind and after) are kept when the tool is run again.
+product = "epoch_spectrum_rvs"
+release = "DR4_RC3"
+generated_from_sources = 8
+generated_utc = "2026-11-21T22:37:40+00:00"
+
+[[column]]
+name = "solution_id"
+position = 1
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "source_id"
+position = 2
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "transit_id"
+position = 3
+unit_in_file = ""
+element_type = "int64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = "Transit identifier. It packs the on-board time, the field of view, the CCD row and the AF1 reference pixel of the transit; tidy adds them as transit_id_* (specs/transit_id_DR4_RC3.toml)."
+page = "DR4-draft data model, p. 993"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "flux"
+position = 4
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 961
+length_max = 961
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = "Flux of the spectrum at each sample of the wavelength grid, one value per sample."
+page = "DR4-draft data model, pp. 992-997"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "flux_error"
+position = 5
+unit_in_file = ""
+element_type = "float32"
+cell = "array"
+length_min = 961
+length_max = 961
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_sample"
+unit = ""
+meaning = "Uncertainty of the flux at each sample of the wavelength grid, one value per sample."
+page = "DR4-draft data model, pp. 992-997"
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "obs_time_rv"
+position = 6
+unit_in_file = "d"
+element_type = "float64"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = "d"
+meaning = "Observation time of the RV transit, in days counted from J2010.0 (TCB). The draft documentation is inconsistent on whether the correction to the barycentre is already applied: obs_time_bary_corr holds that correction; see docs/errata.md, open questions."
+page = "DR4-draft data model, p. 995"
+tidy_name = "time"
+tidy_unit = "d"
+erratum = ""
+
+[[column]]
+name = "combined_ccds"
+position = 7
+unit_in_file = ""
+element_type = "int32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "deblended_ccds"
+position = 8
+unit_in_file = ""
+element_type = "int32"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "combined_ccd_in_index"
+position = 9
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 0
+length_max = 443
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "index"
+position = 10
+unit_in_file = ""
+element_type = "int16"
+cell = "array"
+length_min = 0
+length_max = 443
+# --- filled by hand; kept when the tool is run again ---
+kind = "other"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "normalisation_method"
+position = 11
+unit_in_file = ""
+element_type = "int16"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""
+
+[[column]]
+name = "is_contaminated"
+position = 12
+unit_in_file = ""
+element_type = "bool"
+cell = "scalar"
+length_min = 0
+length_max = 0
+# --- filled by hand; kept when the tool is run again ---
+kind = "per_transit"
+unit = ""
+meaning = ""
+page = ""
+tidy_name = ""
+tidy_unit = ""
+erratum = ""

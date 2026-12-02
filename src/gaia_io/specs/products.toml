@@ -1,0 +1,296 @@
+# The DR4 products. One [[product]] table per product.
+#
+# keyed_on          source_id | transit_id | image_id
+# kind              table | file
+# linking_parameter DataLink parameter for a non-source key, else ""
+# has_table         catalogue table that says a source has the product
+# has_column        column of has_table tested by has_condition ("" for any_row)
+# has_condition     true     the boolean column is true
+#                   positive the numeric column is > 0
+#                   any_row  the source appears in has_table
+# datamodel_table   table of the Gaia data model that documents the product
+# verified          true: presence rule checked against the archive on
+#                   2026-11-21 for the 12 public sources;
+#                   false: taken from documentation only
+# optional          false: fetched when the user asks for "all" products;
+#                   true: fetched only when the user names it
+
+[[product]]
+name = "epoch_astrometry"
+retrieval_type = "EPOCH_ASTROMETRY"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_astrometry"
+has_condition = "true"
+datamodel_table = "epoch_astrometry"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_astrometry_bright"
+retrieval_type = "EPOCH_ASTROMETRY_BRIGHT"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "bright_source_astrometry"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = "bright_source_epoch_astrometry"
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_astrometry_crowded_field"
+retrieval_type = "EPOCH_ASTROMETRY_CROWDED_FIELD"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "crowded_field_source"
+has_column = "has_epoch_astrometry"
+has_condition = "true"
+datamodel_table = "crowded_field_epoch_astrometry"
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_photometry"
+retrieval_type = "EPOCH_PHOTOMETRY"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_photometry"
+has_condition = "true"
+datamodel_table = "epoch_photometry"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_photometry_ccd"
+retrieval_type = "EPOCH_PHOTOMETRY_CCD"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_photometry"
+has_condition = "true"
+datamodel_table = "epoch_photometry_ccd"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_photometry_crowded_field"
+retrieval_type = "EPOCH_PHOTOMETRY_CROWDED_FIELD"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "crowded_field_source"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = ""
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_spectrum_rvs"
+retrieval_type = "EPOCH_SPECTRUM_RVS"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_rvs"
+has_condition = "positive"
+datamodel_table = "rvs_epoch_spectrum"
+verified = true
+optional = false
+
+[[product]]
+name = "mean_spectrum_rvs"
+retrieval_type = "MEAN_SPECTRUM_RVS"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_rvs"
+has_condition = "positive"
+datamodel_table = ""
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_rv_single"
+retrieval_type = "EPOCH_PARAMETERS_RVS_SINGLE"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_rv"
+has_condition = "true"
+datamodel_table = "rvs_epoch_parameters_single"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_rv_double"
+retrieval_type = "EPOCH_PARAMETERS_RVS_DOUBLE"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_rvs"
+has_column = "fraction_double_lined"
+has_condition = "positive"
+datamodel_table = "rvs_epoch_parameters_double"
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_spectrum_xp"
+retrieval_type = "EPOCH_SPECTRUM_XP"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_xp"
+has_condition = "true"
+datamodel_table = "xp_epoch_spectrum"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_spectrum_xp_sso"
+retrieval_type = "EPOCH_SPECTRUM_XP_SSO"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "sso_source"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = ""
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_spectrum_xp_crowding"
+retrieval_type = "EPOCH_SPECTRUM_XP_CROWDING"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_xp"
+has_condition = "true"
+datamodel_table = "xp_epoch_crowding"
+verified = true
+optional = false
+
+[[product]]
+name = "mean_spectrum_xp"
+retrieval_type = "MEAN_SPECTRUM_XP"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_xp"
+has_condition = "true"
+datamodel_table = ""
+verified = true
+optional = false
+
+[[product]]
+name = "mean_spectrum_xp_gravlens"
+retrieval_type = "MEAN_SPECTRUM_XP_GRAVLENS"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "grav_lens_component"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = ""
+verified = false
+optional = false
+
+[[product]]
+name = "epoch_flags_nss"
+retrieval_type = "EPOCH_FLAGS_NSS"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "non_single_star"
+has_condition = "positive"
+datamodel_table = "nss_epoch_flags"
+verified = true
+optional = false
+
+[[product]]
+name = "epoch_flags_vari"
+retrieval_type = "EPOCH_FLAGS_VARI"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "vari_summary"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = ""
+verified = false
+optional = false
+
+[[product]]
+name = "mcmc_gsp_phot"
+retrieval_type = "MCMC_GSP_PHOT"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_mcmc_gspphot"
+has_condition = "true"
+datamodel_table = ""
+verified = true
+# Optional since 2026-11-22: a request for this product for a group of 12
+# sources took 892 s (about 4 s per source when requested one at a time).
+# The cause is not known.
+optional = true
+
+[[product]]
+# Asked by source id, with no linking parameter: one call returns one row per
+# transit (checked on the archive 2026-11-21: 77 rows for a public source).
+# The archive also accepts a transit id with linking parameter TRANSIT_ID;
+# that form is far slower and is not used.
+name = "epoch_image"
+retrieval_type = "EPOCH_IMAGE"
+keyed_on = "source_id"
+kind = "table"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_epoch_image"
+has_condition = "true"
+datamodel_table = "epoch_image"
+verified = true
+optional = false
+
+[[product]]
+name = "crowded_field_image"
+retrieval_type = "CROWDED_FIELD_IMAGE"
+keyed_on = "image_id"
+kind = "file"
+linking_parameter = "IMAGE_ID"
+has_table = "crowded_field_image_summary"
+has_column = ""
+has_condition = "any_row"
+datamodel_table = ""
+verified = false
+optional = false
+
+[[product]]
+name = "residual_image"
+retrieval_type = "RESIDUAL_IMAGE"
+keyed_on = "source_id"
+kind = "file"
+linking_parameter = ""
+has_table = "all_source_flags"
+has_column = "has_residual_image"
+has_condition = "true"
+datamodel_table = ""
+verified = false
+optional = false

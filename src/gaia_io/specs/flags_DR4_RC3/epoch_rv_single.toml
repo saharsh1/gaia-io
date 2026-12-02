@@ -1,0 +1,85 @@
+# Bits of the mask column rv_invalid_reason (a 64-bit integer).
+# Bit number n means the value 2**n (bit_offset = 0): the reference decoder
+# walks the value from its lowest bit and calls the first bit "bit 0".
+# Bits that are not listed here are documented as unused; a set bit outside
+# this list is reported by tidy in the column rv_invalid_unknown_bit.
+# Transferred from the audited table of gaia-orbits (checked against the DR4
+# draft data model, pp. 975-977, on 2026-11-21).
+product = "epoch_rv_single"
+release = "DR4_RC3"
+
+[[flag]]
+column = "rv_invalid_reason"
+prefix = "rv_invalid"
+bit_offset = 0
+page = "DR4-draft data model, pp. 975-977"
+
+[[flag.bit]]
+bit = 1
+name = "hot_star"
+meaning = "Hot star."
+
+[[flag.bit]]
+bit = 3
+name = "emission_lines"
+meaning = "Emission lines."
+
+[[flag.bit]]
+bit = 6
+name = "rv_error_above_1000"
+meaning = "Radial-velocity error larger than 1000 km/s."
+
+[[flag.bit]]
+bit = 8
+name = "bright_neighbour_contamination"
+meaning = "Contamination by a bright neighbour."
+
+[[flag.bit]]
+bit = 9
+name = "outlier_probability"
+meaning = "Rejected because of the outlier probability."
+
+[[flag.bit]]
+bit = 10
+name = "scan_angle_signal"
+meaning = "Significant signal correlated with the scan angle."
+
+[[flag.bit]]
+bit = 11
+name = "no_rv_faint"
+meaning = "No radial velocity for G_RVS fainter than 14."
+
+[[flag.bit]]
+bit = 12
+name = "rv_std_dev_too_large"
+meaning = "Standard deviation of the radial velocities is 577 km/s or more."
+
+[[flag.bit]]
+bit = 13
+name = "template_mismatch"
+meaning = "Template mismatch."
+
+[[flag.bit]]
+bit = 14
+name = "method_discrepancy"
+meaning = "Discrepancy between the two methods larger than 200 km/s."
+
+[[flag.bit]]
+bit = 15
+name = "duplicated_transit"
+meaning = "Duplicated transit."
+
+[[flag.bit]]
+bit = 16
+name = "single_valid_transit"
+meaning = "Only one valid transit."
+
+[[flag.bit]]
+bit = 17
+name = "no_atmospheric_parameters"
+meaning = "No atmospheric parameters."
+
+[[flag.bit]]
+bit = 62
+name = "assumed_sb2_transit"
+meaning = "Transit assumed to be a double-lined binary (TodCorLight)."

@@ -1,0 +1,52 @@
+# The named table queries of release DR3: whole catalogue tables, asked with
+# one call (gaia_io.tables, gio.fetch_table, `gaia-io table NAME`).
+#
+# A query is written in pieces, so that the count of its rows, the whole
+# query and one part of it come from one source:
+#
+#   SELECT <columns> FROM <from> [WHERE <where>]
+#   one part adds:  [AND] MOD(<split_column>, {parts}) = {part}
+#
+# name           the name of the stored catalogue result
+# columns        the text between SELECT and FROM
+# from           the text after FROM; {schema} is the release schema
+# where          the text after WHERE, "" for every row
+# split_column   the integer column of the split, "" if the query cannot be
+#                asked in parts
+# needs_sign_in  true: the query is refused for an anonymous session
+# meaning        one line on what the result holds
+#
+# The three queries below are those of phase one of the GAMS triage (the
+# client: amrf-triage).  Facts of 2026-11-23, when they were first run:
+# - binary_masses has 195 315 rows; the orbits of the two types 168 065.
+# - An anonymous join of gaia_source with the orbits was stopped by the
+#   archive (HTTP 500 after 61 s) in every split tried, by MOD and by a
+#   source_id range.  It ran signed in, as one query.
+
+[[query]]
+name = "dr3_binary_masses"
+columns = "*"
+from = "{schema}.binary_masses"
+where = ""
+split_column = "source_id"
+needs_sign_in = false
+meaning = "the whole DR3 table binary_masses"
+
+[[query]]
+name = "dr3_nss_two_body_orbit_astrometric"
+columns = "*"
+from = "{schema}.nss_two_body_orbit"
+where = "nss_solution_type IN ('Orbital', 'AstroSpectroSB1')"
+split_column = "source_id"
+needs_sign_in = false
+meaning = "every column of the DR3 orbits of type Orbital and AstroSpectroSB1"
+
+[[query]]
+# One row per orbit: a source with two orbits of these types appears twice.
+name = "dr3_gaia_source_of_orbits"
+columns = "g.source_id, g.ra, g.dec, g.parallax, g.parallax_error, g.parallax_over_error, g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.ipd_frac_multi_peak, g.ipd_gof_harmonic_amplitude, g.non_single_star"
+from = "{schema}.gaia_source AS g JOIN {schema}.nss_two_body_orbit AS n ON n.source_id = g.source_id"
+where = "n.nss_solution_type IN ('Orbital', 'AstroSpectroSB1')"
+split_column = ""
+needs_sign_in = true
+meaning = "position, parallax, G, BP-RP, RUWE and two image-parameter columns of gaia_source, for the sources of the orbits above"
