@@ -5,6 +5,14 @@ All notable changes are listed here. The format follows
 
 ## Unreleased
 
+### Changed
+
+- The open-data examples store their collection under the release `DR4`, the
+  default release, in place of `DR4_RC3` (`specs/opendata.toml`). A call with
+  no release name now finds the data that `gaia-io open-data` stores. A
+  collection stored earlier under `DR4_RC3` stays there and is read with
+  `release="DR4_RC3"`.
+
 ### Added
 
 - The transit identifier, decoded (module `transitid`, file

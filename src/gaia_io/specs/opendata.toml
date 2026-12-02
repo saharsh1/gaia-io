@@ -3,8 +3,10 @@
 
 # The collection the command line and the front door use when none is named.
 collection = "open_prerelease"
-# The release whose column specifications describe the files.
-release = "DR4_RC3"
+# The release folder of the collection (the store the examples read), and the
+# release whose column specifications describe the files.  It is the default
+# release of the package, so a call with no release name finds the data.
+release = "DR4"
 
 # ESA's public pre-release of June 2026: the epoch astrometry of 12 sources,
 # one zip with one VOTable of all the sources.

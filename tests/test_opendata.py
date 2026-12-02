@@ -330,7 +330,7 @@ def test_load_specification_refusals(tmp_path):
     good_text = packaged.read_text()
     path = tmp_path / "spec.toml"
     for old, new in (
-        ('release = "DR4_RC3"', 'release = "DR4_RC3"\nextra = 1'),
+        ('release = "DR4"', 'release = "DR4"\nextra = 1'),
         ('member = "GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml"\n', ""),
         ("source_id = 2309425390592896", "source_id = 2237987199365376"),
         ('file = "bh3_ground_rvs_panuzzo2024_table6.txt"', 'file = "../x.txt"'),
@@ -401,3 +401,10 @@ def test_command_line_needs_no_session(tmp_path, capsys, monkeypatch):
     assert "nothing was stored" in second_output
     assert f"astrometry {FIRST_SOURCE}: already there" in second_output
     assert recipes  # the packaged recipes exist; they are not run with the synthetic sources
+
+
+def test_the_packaged_open_data_release_is_the_default_release():
+    # a call with no release name must find the data that `open-data` stores
+    from gaia_io import products
+
+    assert opendata.specification().release == products.default_release_name()
