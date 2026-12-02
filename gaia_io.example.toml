@@ -14,8 +14,10 @@
 data_root = "~/gaia_io_data_TEMPORARY"
 
 [archive]
-# Which release record to use (see src/gaia_io/specs/).
-release = "DR4_RC3"
+# Which release record to use (see src/gaia_io/specs/). "DR4" is the public
+# release and the default of the package. Use "DR4_RC3" only to reach stores
+# made earlier on the pre-release server (it needs an account).
+release = "DR4"
 
 [credentials]
 # Path of the credentials file. A relative path is relative to the folder of
