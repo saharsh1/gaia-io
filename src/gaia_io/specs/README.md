@@ -12,9 +12,8 @@ table here. The code reads these tables; it holds no such fact itself.
   release used when none is set; `anonymous_row_limit` and
   `anonymous_time_limit_s`: the limits of the archive for an anonymous user,
   which may be left out, and then count as 0, "not stated").
-  `release_DR4.toml` is the public release of 2026-12-02: its schema is
-  confirmed, and its two lines marked "expected" (used by product requests)
-  are not confirmed yet.
+  `release_DR4.toml` is the public release of 2026-12-02; its names were
+  confirmed on the archive on that day.
 - `table_queries_<release>.toml`: the named queries for whole catalogue
   tables (`gaia_io.tables`, `gio.fetch_table`). One `[[query]]` table per
   query, written in pieces (`columns`, `from`, `where`, `split_column`), so

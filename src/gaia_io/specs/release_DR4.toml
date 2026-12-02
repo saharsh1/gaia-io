@@ -1,17 +1,14 @@
 # The public Gaia archive, Gaia DR4 (released on 2026-12-02, 12:00 CET).
 #
-# Confirmed on 2026-12-02: the server and the schema, by one anonymous query
-# (`pytest -m live tests/test_public_dr4_live.py`).
-# NOT confirmed yet: the two lines marked "expected".  Only a product request
-# uses them, and in the first minutes of the release the product service
-# answered HTTP 503 (service unavailable).  They follow the pre-release
-# server (release_DR4_RC3.toml).  When a product fetch has passed, remove
-# the marks and this paragraph.
+# Confirmed on 2026-12-02, the release day: the server and the schema, by one
+# anonymous query (`pytest -m live tests/test_public_dr4_live.py`); the
+# release string and the DataLink structure, by product fetches (epoch
+# astrometry, epoch images and RVS epoch spectra).
 
 name = "DR4"
 
-# expected (used by product requests): the public releases so far are
-# "Gaia DR2", "Gaia DR3"
+# confirmed on 2026-12-02 by product fetches; the public releases before it
+# are "Gaia DR2", "Gaia DR3"
 data_release = "Gaia DR4"
 
 # the public archive, as for DR3
@@ -21,8 +18,8 @@ data_server = "https://gea.esac.esa.int/"
 # confirmed on 2026-12-02 by an anonymous query on gaiadr4.gaia_source
 schema = "gaiadr4"
 
-# expected (used by product requests): the name the pre-release server asks
-# for (docs/errata.md E001)
+# confirmed on 2026-12-02 by product fetches; the name that replaced "RAW"
+# (docs/errata.md E001)
 data_structure = "DATAMODEL_GAIA"
 
 public = true

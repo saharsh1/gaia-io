@@ -45,9 +45,6 @@ a text file, one per line, and run:
 gaia-io --collection public_prerelease --login anonymous fetch --sources-file public_sources.txt --products all --group-size 12
 ```
 
-Product requests on the public archive are not confirmed yet (quickstart,
-section 10, "The public DR4").
-
 Tutorial 05 reads two catalogue results under earlier names,
 `gaia_source_public12` and `all_source_flags_public12`. The command above
 stores the same rows under the names `gaia_source` and `all_source_flags`:

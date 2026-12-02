@@ -170,7 +170,7 @@ def test_main_on_two_equal_stores_finds_no_difference_and_writes_nothing(tmp_pat
     assert "targets: DR4_RC3 against DR4" in printed
     assert "files of DR4_RC3 checked against their recorded SHA-256: 1, missing 0, changed 0" in printed
     assert f"source {SOURCE_ID}: identical (rows 4 and 4, cells compared 12)" in printed
-    assert printed.rstrip().endswith("no difference")
+    assert printed.rstrip().endswith("no difference in 1 compared tables")
     assert _checksums_of_tree(data_root) == checksums_before
 
 
@@ -273,3 +273,18 @@ def test_catalogue_results_of_the_same_name_are_compared(tmp_path, capsys):
     assert return_code == 1
     assert "catalogue results: 2 old, 1 new, 1 under the same name" in printed
     assert "gaia_source: DIFFERENT (rows 4 and 4, cells compared 12, cells different 1)" in printed
+
+
+def test_two_folders_with_nothing_in_common_are_not_called_equal(tmp_path, capsys):
+    data_root = tmp_path / "root"
+    old_store = Store(data_root, "targets", "DR4_RC3")
+    new_store = Store(data_root, "targets", "DR4")
+    _put_table(old_store, _example_table(), SOURCE_ID, tmp_path, "old")
+    _put_table(new_store, _example_table(), OTHER_SOURCE_ID, tmp_path, "new")
+
+    return_code = compare_releases.main(["--data-root", str(data_root)])
+
+    printed = capsys.readouterr().out
+    assert return_code == 2
+    assert "no table is in both releases: nothing was compared" in printed
+    assert "no difference" not in printed

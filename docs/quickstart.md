@@ -664,11 +664,12 @@ with an account. Its record is `src/gaia_io/specs/release_DR4.toml`.
   pytest -m live tests/test_public_dr4_live.py
   ```
 
-- **Product requests are not confirmed yet.** The release string
-  (`Gaia DR4`) and the DataLink structure (`DATAMODEL_GAIA`) of the record
-  are the names of the pre-release server. In the first minutes of the
-  release the product service answered HTTP 503 (service unavailable), so
-  no product fetch has passed yet. The record marks both lines "expected".
+- **Product requests work.** The release string (`Gaia DR4`) and the
+  DataLink structure (`DATAMODEL_GAIA`) of the record were confirmed on the
+  release day by product fetches (epoch astrometry, epoch images and RVS
+  epoch spectra). In the first minutes of the release the product service
+  answered HTTP 503 (service unavailable); the same request passed a few
+  minutes later. For HTTP 503, try again later with the same command.
 - **If the archive refuses a name.** A wrong schema fails a query with HTTP
   400 or 500, and a wrong release string fails a product request with HTTP
   500; the message does not name the cause. The names are in one place, the
@@ -1064,10 +1065,6 @@ down, with its date and evidence, in [the errata](errata.md).
   cause is not known. The product is optional for that reason.
 - The grouped fetch does not call `gio.available` itself, so it cannot tell
   "no such product" from "not delivered".
-- Two lines of the record of the public release, `DR4`, are expected values:
-  the release string and the DataLink structure, which product requests use
-  (section 10, "The public DR4"). No product fetch on the public archive
-  has passed yet.
 - One release setting serves two uses. With the release set to `DR3` (for
   catalogue tables), `gio.tidy_product(product, table)` and a preset called
   with `gio.release_name()` are refused for a DR4 table, because `DR3` has
